@@ -170,7 +170,7 @@ class PgConnector:
     def insert_loop(self, data, insert_query, **kwargs):
         pgsql_cursor = self.create_curs()
         tpls = []
-        if (kwargs["parallel"] is not None) and kwargs["parallel"]:
+        if ("parallel" in kwargs) and kwargs["parallel"]:
             self.parallel_insertions(
                 {"data": data, "insert_query": insert_query, **kwargs}
             )
